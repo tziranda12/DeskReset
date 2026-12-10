@@ -90,6 +90,13 @@ private fun DeskResetApp(vm: MainViewModel) {
                 onBack = { screen = Screen.HOME },
                 onPickTarget = {}
             )
+            screen == Screen.PROFILE -> ProfileScreen(
+                photo = photo,
+                message = message,
+                onPhotoSelected = profileVm::onPhotoSelected,
+                onMessageShown = profileVm::messageShown,
+                onBack = { screen = Screen.HOME }
+            )
             else -> HomeScreen(
                 state = state,
                 settings = settings,

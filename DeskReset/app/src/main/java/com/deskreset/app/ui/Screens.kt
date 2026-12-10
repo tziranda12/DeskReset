@@ -15,6 +15,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.AccountCircle
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
@@ -56,7 +57,8 @@ fun HomeScreen(
     settings: Settings,
     onStart: () -> Unit,
     onStop: () -> Unit,
-    onSettings: () -> Unit
+    onSettings: () -> Unit,
+    onProfile: () -> Unit
 ) {
     val working = state.phase == Phase.WORKING
     val total = if (settings.demoMode) 10 else settings.workMinutes * 60
@@ -68,6 +70,7 @@ fun HomeScreen(
         TopAppBar(
             title = { Text("DeskReset") },
             actions = {
+                IconButton(onClick = onProfile) { Icon(Icons.Default.AccountCircle, "Perfil") }
                 IconButton(onClick = onSettings) { Icon(Icons.Default.Settings, "Ajustes") }
             }
         )
