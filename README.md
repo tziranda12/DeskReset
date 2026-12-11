@@ -3,12 +3,13 @@
 **Unidad de aprendizaje:** Programación Móvil
 
 * **Proyecto:** DeskReset (`com.tziranda.deskreset`)
-* **Integrantes:** Garcia Hernandez Rodrigo
+* **Integrantes:**
+* Garcia Hernandez Rodrigo
 * Gonzalez Paredes David
 * Herrera Quiroz Aolani Tziranda
 * Mitre Davila Ingrid Polette
 * **Secuencia:** 5CM50
-* **Profesor(a):** Angel Aguilar Garcia
+* **Profesor:** Angel Aguilar Garcia
 
 ## Enlaces y descarga
 * **Repositorio de código fuente:** https://github.com/tziranda12/DeskReset/tree/main/DeskReset
