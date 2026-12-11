@@ -61,4 +61,7 @@ dependencies {
     implementation("com.google.mlkit:barcode-scanning:17.3.0")
     implementation("com.google.mlkit:image-labeling:17.0.9")
     implementation("androidx.exifinterface:exifinterface:1.3.7")
+
+    // Pruebas unitarias
+    testImplementation("junit:junit:4.13.2")
 }

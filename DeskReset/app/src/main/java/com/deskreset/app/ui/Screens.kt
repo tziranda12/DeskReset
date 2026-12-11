@@ -42,13 +42,14 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.deskreset.app.data.Settings
+import com.deskreset.app.domain.MovementRules
 import com.deskreset.app.domain.Phase
 import com.deskreset.app.domain.SessionState
 import kotlin.math.abs
 import kotlin.math.min
 import kotlin.math.roundToInt
 
-private fun fmt(s: Int) = "%02d:%02d".format(s / 60, s % 60)
+private fun fmt(s: Int) = MovementRules.formatTime(s)
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -116,9 +117,9 @@ fun HomeScreen(
 @Composable
 fun SensorValidationScreen(state: SessionState, settings: Settings) {
     val m = state.movement
-    val stepsFrac = min(m.steps / settings.requiredSteps.toFloat(), 1f)
+    val stepsFrac = MovementRules.stepsFraction(m.steps, settings.requiredSteps)
     val elevFrac = if (m.elevationReached) 1f
-    else min(abs(m.elevationDeltaM) / settings.elevationThresholdM, 1f)
+    else MovementRules.elevationFraction(m.elevationDeltaM, settings.elevationThresholdM)
 
     Column(
         Modifier.fillMaxSize().safeDrawingPadding().padding(24.dp),
